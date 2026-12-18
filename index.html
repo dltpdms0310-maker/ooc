@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>OOC</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OOC">
+<meta name="theme-color" content="#f3faff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0e1a22" media="(prefers-color-scheme:dark)">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3faff,#0e1a22);--ink:light-dark(#1c2b36,#e8f3fa);--soft:light-dark(#567080,#9db6c5);--glass:light-dark(#ffffffa8,#ffffff12);--bar:light-dark(#f3faffb8,#0e1a22b8);--line:light-dark(#cfe6f5,#ffffff22);--sky:light-dark(#bfe4fb,#2b5a78);--skyink:light-dark(#12415e,#e3f4ff);--tok:light-dark(#d9effc,#23485f);--pin:light-dark(#2b8fca,#8fd0f7);--solid:light-dark(#fff,#14242f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(90vw 70vh at 100% 0,light-dark(#cdeafd,#1c4660),transparent 70%) fixed,radial-gradient(80vw 60vh at 0 100%,light-dark(#dff2fe,#173446),transparent 70%) fixed,var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--glass);padding:0 14px;cursor:pointer;font-weight:500;white-space:nowrap}
+button.main{background:var(--sky);color:var(--skyink);border-color:transparent;font-weight:600}
+:focus-visible{outline:3px solid var(--pin);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:2;background:var(--bar);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+header>div{max-width:760px;margin:auto;display:flex;gap:10px;align-items:center}
+h1{font-size:24px;line-height:1.1;font-weight:700;margin:0;flex:1}
+#q{width:100%;min-height:46px;border:1px solid var(--line);border-radius:14px;background:var(--glass);padding:0 14px;margin-top:12px}
+#n{font-size:14px;color:var(--soft)}
+</style>
+<header>
+  <div><h1>OOC</h1><span id="n"></span><button id="bk">백업</button><button id="add" class="main">추가</button></div>
+  <div><input id="q" type="search" placeholder="제목이나 내용으로 검색" aria-label="제목이나 내용으로 검색" autocomplete="off"></div>
+</header>
+
+<style>
+main{max-width:760px;margin:auto;padding:4px 16px 96px}
+h2{font-size:14px;font-weight:700;margin:20px 0 0;color:var(--soft)}
+article{margin-top:8px;padding:4px 14px 10px;border:1px solid var(--line);border-radius:18px;background:var(--glass)}
+article header{all:unset;display:flex;gap:8px;align-items:flex-start}
+h3{font-size:17px;font-weight:600;line-height:1.35;margin:0;flex:1;padding-top:10px}
+.pin{border:0;background:none;padding:0;width:44px;margin-right:-10px;flex:none;color:var(--soft)}
+.pin svg{width:22px;height:22px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.pin[aria-pressed=true]{color:var(--pin)}.pin[aria-pressed=true] svg{fill:currentColor}
+.body{white-space:pre-wrap;margin:0;font-size:15px;line-height:1.5}
+.body.cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal;color:var(--soft)}
+.body b{font-weight:500;background:var(--tok);border-radius:4px;padding:0 3px}
+mark{background:var(--sky);color:var(--skyink);border-radius:3px}
+.edit{border:0;background:none;padding:0;color:var(--soft);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.acts{display:flex;gap:8px;margin-top:8px;align-items:center}
+.acts button{min-height:38px;font-size:15px}
+.acts .main{flex:0 1 96px}
+.acts .edit{font-size:14px;padding:0 4px;margin-left:auto}
+.tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#empty{padding:56px 0;text-align:center}
+#empty p{margin:0 auto 16px;max-width:34ch}
+#empty strong{display:block;font-size:20px;font-weight:600;margin-bottom:8px}
+</style>
+<main>
+  <section id="ps" hidden><h2>고정</h2><div id="pins"></div></section>
+  <section id="ls" hidden><h2 id="lh">전체</h2><div id="list"></div></section>
+  <div id="empty"><strong id="et">불러오는 중이에요</strong><p id="ep"></p><button id="eb" class="main" hidden>OOC 파일 불러오기</button></div>
+</main>
+
+<style>
+dialog{width:min(620px,calc(100% - 24px));max-height:calc(100% - 24px);border:0;border-radius:22px;background:var(--solid);color:var(--ink);padding:18px}
+dialog::backdrop{background:light-dark(#8fbbd466,#000a);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog h2{font-size:20px;font-weight:700;color:var(--ink);margin:0 0 12px}
+label{display:block;font-size:14px;font-weight:500;margin-top:12px}
+dialog input,dialog textarea{display:block;width:100%;margin-top:4px;border:1px solid var(--line);border-radius:10px;background:var(--glass);padding:10px 12px}
+dialog textarea{min-height:34vh;resize:vertical}
+.tabs,.foot{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button[aria-pressed=true]{background:var(--sky);color:var(--skyink);border-color:transparent}
+.foot{margin-top:16px;justify-content:flex-end}
+#del{margin-right:auto;color:var(--pin)}
+.hint{font-size:14px;color:var(--soft);margin:10px 0 0}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--solid);color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 24px light-dark(#5b9cc440,#0008);border-radius:999px;padding:4px 8px 4px 20px;display:flex;align-items:center;gap:8px;min-height:48px;max-width:calc(100% - 32px);z-index:5}
+#toast button{background:none;border:0;text-decoration:underline;color:inherit}
+#toast span{padding-right:12px}
+</style>
+<dialog id="dlg">
+  <form id="f">
+    <h2 id="dt">OOC 추가</h2>
+    <div class="tabs" id="tabs"><button type="button" id="t1">하나씩</button><button type="button" id="t2">한꺼번에</button></div>
+    <div id="one"><label>제목<input id="ft" autocomplete="off"></label><label>내용<textarea id="fb"></textarea></label></div>
+    <div id="many"><p class="hint">OOC 사이에 =====를 넣어 주세요. 각 덩어리의 첫 줄이 제목이 돼요.</p><label>전체 내용<textarea id="fm"></textarea></label><p class="hint" id="cnt"></p></div>
+    <div class="foot"><button type="button" id="del">삭제</button><button type="button" id="no">취소</button><button class="main" id="ok">저장</button></div>
+  </form>
+</dialog>
+<dialog id="bd">
+  <h2>백업</h2>
+  <p class="hint">OOC는 이 폰에만 저장돼요. 앱 아이콘을 지우면 함께 지워질 수 있으니, 가끔 파일로 저장해 두세요.</p>
+  <div class="foot"><button id="bno">닫기</button><button id="imp">파일 불러오기</button><button id="exp" class="main">파일로 저장</button></div>
+</dialog>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<div id="toast" role="status" hidden><span></span><button id="undo">되돌리기</button></div>
+
+<script>
+// Everything lives in this browser's localStorage; nothing is sent anywhere.
+const store = (() => {
+  const KEY = 'ooc-v1', cbs = {};
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+  const snap = n => ({ metadata: { fromCache: false }, docs: Object.entries(read()[n] || {}).map(([id, d]) => ({ id, data: () => d })) });
+  const fire = n => cbs[n]?.(snap(n));
+  return {
+    collection: n => ({ onSnapshot(f) { cbs[n] = f; fire(n); } }),
+    doc: p => ({ async set(d) { const [n, id] = p.split('/'), all = read(); (all[n] ||= {})[id] = d; localStorage.setItem(KEY, JSON.stringify(all)); fire(n); } }),
+    replace(items) { localStorage.setItem(KEY, JSON.stringify({ pack: { all: { items } }, ooc: {} })); fire('pack'); fire('ooc'); }
+  };
+})();
+navigator.storage?.persist?.();
+</script>
+<script>
+// Two spellings of the same two roles: NPC/PC and {{char}}/{{user}}.
+// Words such as 유저노트 and NPC들 are left alone.
+const TOK = /(?<![A-Za-z])NPC\s?\{{2}char\}{2}|(?<![A-Za-z])PC\s?\{{2}user\}{2}|\{{1,2}\s*(?:char|user)\s*\}{1,2}|(?<![A-Za-z])N?PC(?![A-Za-z]|들)|엔피씨(?!들)|유저(?!들|노트|정보|사칭|이름|탑|텀)/gi;
+const isTag = w => w[0] === '{';
+const isNpc = w => /char|npc|엔피씨/i.test(w);
+const to = (s, form) => s.replace(TOK, w => form === 'tag' ? (isNpc(w) ? '{{char}}' : '{{user}}') : (isNpc(w) ? 'NPC' : 'PC'));
+function formOf(s) {           // 'tag', 'name', 'mixed' or '' when there is nothing to swap
+  const m = s.match(TOK); if (!m) return '';
+  const n = m.filter(isTag).length;
+  return n === m.length ? 'tag' : n ? 'mixed' : 'name';
+}
+function nextForm(s, now) {    // now: the form shown, or undefined for the original text
+  const own = formOf(s), cur = now || (own === 'mixed' ? 'name' : own), next = cur === 'tag' ? 'name' : 'tag';
+  return next === own ? undefined : next;
+}
+function splitMany(s) {
+  return s.replace(/\r/g, '').replace(/\u2028/g, '\n').split(/={5,}/).map(x => x.trim()).filter(Boolean).map(x => {
+    const i = x.indexOf('\n'), first = (i < 0 ? x : x.slice(0, i)).trim();
+    if (i < 0 || first.length > 90) return { title: first.replace(/^[*\[\s]*(ooc\s*[:)]\s*)?/i, '').slice(0, 24), body: x };
+    return { title: first, body: x.slice(i + 1).trim() };
+  });
+}
+</script>
+<script>
+{
+  const $ = i => document.getElementById(i);
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 7 4 4H6l4-4zM12 14v7"/></svg>';
+  let items = [], db = null, ready = false, editing = null, mode = 'one', tm, undoFn;
+  const form = new Map(), open = new Set();
+  let base = null, own = null;
+
+  function toast(msg, undo) {
+    $('toast').firstElementChild.textContent = msg; undoFn = undo; $('undo').hidden = !undo; $('toast').hidden = false;
+    clearTimeout(tm); tm = setTimeout(() => $('toast').hidden = true, undo ? 6000 : 1800);
+  }
+  $('undo').onclick = () => { $('toast').hidden = true; undoFn?.(); };
+
+  async function write(fn) {
+    if (!db) { toast('저장소에 연결되지 않았어요'); return false; }
+    try { await fn(); return true; } catch (e) { toast('저장하지 못했어요. 다시 해 주세요'); return false; }
+  }
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {
+      const t = el('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (_) {} t.remove(); return ok;
+    }
+  }
+  function paint(box, text, q, toks) {
+    const plain = (p, s) => {
+      if (!q.length) { p.append(s); return; }
+      const re = new RegExp(q.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'gi'); let i = 0;
+      for (const m of s.matchAll(re)) { p.append(s.slice(i, m.index), el('mark', '', m[0])); i = m.index + m[0].length; }
+      p.append(s.slice(i));
+    };
+    let at = 0;
+    if (toks) for (const m of text.matchAll(TOK)) { plain(box, text.slice(at, m.index)); const b = el('b'); plain(b, m[0]); box.append(b); at = m.index + m[0].length; }
+    plain(box, text.slice(at));
+  }
+  function card(o, q) {
+    const a = el('article'), h = el('header'), t = el('h3'), p = el('button', 'pin'), b = el('p', 'body');
+    const text = form.has(o.id) ? to(o.body, form.get(o.id)) : o.body;
+    paint(t, o.title || '제목 없음', q); const full = open.has(o.id), long = o.body.length > 44 || o.body.split('\n').length > 2;
+    // Closed, a search result starts its two lines just before the first match.
+    const at = full || !q.length ? -1 : Math.min(...q.map(w => text.toLowerCase().indexOf(w)).map(i => i < 0 ? Infinity : i));
+    paint(b, at > 30 && at < Infinity ? '…' + text.slice(at - 12) : text, q, true); b.classList.toggle('cut', long && !full);
+    p.innerHTML = PIN; p.setAttribute('aria-pressed', !!o.pin); p.setAttribute('aria-label', o.pin ? '고정 풀기' : '상단에 고정');
+    p.onclick = () => save({ ...o, pin: o.pin ? 0 : Date.now() });
+    h.append(t, p); a.append(h, b);
+    const acts = el('div', 'acts'), c = el('button', 'main', '복사'), e = el('button', 'edit', '수정');
+    c.onclick = async () => { const ok = await copy(text); toast(ok ? '내용을 복사했어요' : '복사하지 못했어요. 내용을 길게 눌러 복사해 주세요'); };
+    acts.append(c);
+    if (formOf(o.body)) {
+      const s = el('button', '', '바꾸기'); s.setAttribute('aria-pressed', form.has(o.id));
+      s.onclick = () => { const f = nextForm(o.body, form.get(o.id)); f ? form.set(o.id, f) : form.delete(o.id); const n = card(o, words()); a.replaceWith(n); n.querySelectorAll('.acts button')[1].focus(); };
+      acts.append(s);
+    }
+    if (long) {
+      a.classList.add('tap'); b.tabIndex = 0; b.setAttribute('role', 'button'); b.setAttribute('aria-expanded', full);
+      const flip = key => {
+        full ? open.delete(o.id) : open.add(o.id); const n = card(o, words()); a.replaceWith(n);
+        if (key) n.querySelector('.body').focus({ preventScroll: true });
+        const gap = n.getBoundingClientRect().top - document.querySelector('body>header').offsetHeight - 8;
+        if (full && gap < 0) scrollBy(0, gap);   // closing a long one keeps its title in view
+      };
+      // Buttons keep their own job, and dragging to select text does not close the card.
+      a.onclick = ev => { if (!ev.target.closest('button') && !String(getSelection())) flip(); };
+      b.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); flip(true); } };
+    }
+    e.onclick = () => edit(o); acts.append(e); a.append(acts);
+    return a;
+  }
+  const words = () => $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+  // The notes brought over from the phone sit in pack/*; a doc in ooc/* with the same id replaces one, or hides it with gone.
+  const save = o => { const { id, ...d } = o; return write(() => db.doc('ooc/' + id).set(d)); };
+  function merge() {
+    if (!base || !own) return;
+    const m = new Map(base.map(o => [o.id, o])); for (const o of own) m.set(o.id, o);
+    items = [...m.values()].filter(o => !o.gone).map(v => ({ id: v.id, title: String(v.title ?? ''), body: String(v.body ?? ''), pin: +v.pin || 0, n: +v.n || 0 }));
+    ready = true; render();
+  }
+  function render() {
+    const q = words();
+    const hit = items.filter(o => { const t = (o.title + '\n' + o.body).toLowerCase(); return q.every(w => t.includes(w)); });
+    const pins = hit.filter(o => o.pin).sort((a, b) => b.pin - a.pin), rest = hit.filter(o => !o.pin).sort((a, b) => a.n - b.n);
+    $('pins').replaceChildren(...pins.map(o => card(o, q))); $('list').replaceChildren(...rest.map(o => card(o, q)));
+    $('ps').hidden = !pins.length; $('ls').hidden = !rest.length; $('lh').textContent = q.length ? '검색 결과' : '전체';
+    $('n').textContent = items.length ? (q.length ? hit.length + ' / ' : '') + items.length + '개' : '';
+    $('empty').hidden = hit.length > 0;
+    if (!ready) return;
+    $('et').textContent = items.length ? '찾는 OOC가 없어요' : '아직 OOC가 없어요';
+    $('ep').textContent = items.length ? '다른 낱말로 검색해 보세요.' : '받은 OOC 파일을 불러오거나, 위의 추가로 직접 쓸 수 있어요.';
+    $('eb').hidden = items.length > 0;
+  }
+  let qt; $('q').oninput = () => { clearTimeout(qt); qt = setTimeout(() => { open.clear(); render(); }, 120); };
+
+  function setMode(m) {
+    mode = m; $('one').hidden = m !== 'one'; $('many').hidden = m === 'one';
+    $('t1').setAttribute('aria-pressed', m === 'one'); $('t2').setAttribute('aria-pressed', m !== 'one'); count();
+  }
+  function count() { const n = splitMany($('fm').value).length; $('cnt').textContent = n ? n + '개로 나뉘어요' : ''; }
+  function edit(o, d) {
+    editing = o ? o.id : null; $('dt').textContent = o ? 'OOC 수정' : 'OOC 추가'; $('tabs').hidden = !!o; $('del').hidden = !o;
+    $('ft').value = d?.t ?? o?.title ?? ''; $('fb').value = d?.b ?? o?.body ?? ''; $('fm').value = d?.m ?? ''; setMode(d?.mode ?? 'one');
+    if (!$('dlg').open) $('dlg').showModal();
+  }
+  $('t1').onclick = () => setMode('one'); $('t2').onclick = () => setMode('many'); $('fm').oninput = count;
+  $('add').onclick = () => edit(); $('eb').onclick = $('imp').onclick = () => $('file').click();
+  $('bk').onclick = () => $('bd').showModal(); $('bno').onclick = () => $('bd').close();
+  $('file').onchange = async () => {
+    const f = $('file').files[0]; $('file').value = ''; if (!f) return;
+    try {
+      const got = JSON.parse(await f.text()).items.filter(o => o && o.id && o.body);
+      if (!got.length) throw 0;
+      const m = new Map(items.map(o => [o.id, o])); for (const o of got) m.set(String(o.id), o);   // same id: the file wins; the rest stay
+      store.replace([...m.values()]); $('bd').close(); toast(got.length + '개를 불러왔어요');
+    } catch (e) { toast('불러오지 못했어요. OOC 백업 파일인지 확인해 주세요'); }
+  };
+  $('exp').onclick = async () => {
+    const d = new Date(), name = `OOC_백업_${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, 0)}-${String(d.getDate()).padStart(2, 0)}.json`;
+    const file = new File([JSON.stringify({ items })], name, { type: 'application/json' });
+    if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch (e) { if (e.name !== 'AbortError') toast('저장하지 못했어요'); } return; }
+    const a = el('a'); a.href = URL.createObjectURL(file); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }; $('no').onclick = () => $('dlg').close();
+  $('del').onclick = async () => {
+    const o = items.find(x => x.id === editing); if (!o) return;
+    if (await write(() => db.doc('ooc/' + o.id).set({ gone: 1 }))) { $('dlg').close(); toast('삭제했어요', () => save(o)); }
+  };
+  $('f').onsubmit = async ev => {
+    ev.preventDefault();
+    const one = { title: $('ft').value.trim(), body: $('fb').value.trim() }, rows = mode === 'one' ? [one] : splitMany($('fm').value);
+    if (!rows.length || rows.some(r => !r.body)) { toast('내용을 적어 주세요'); return; }
+    $('ok').disabled = true;
+    const top = Math.min(0, ...items.map(o => o.n)) - rows.length; let i = 0;
+    const ok = await write(async () => {
+      if (editing) { const { id, ...d } = items.find(x => x.id === editing); return db.doc('ooc/' + id).set({ ...d, ...one }); }
+      for (; i < rows.length; i++) await db.doc('ooc/' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8)).set({ ...rows[i], pin: 0, n: top + i });
+    });
+    $('ok').disabled = false;
+    if (ok) { $('dlg').close(); toast(rows.length > 1 ? rows.length + '개를 추가했어요' : '저장했어요'); }
+    else if (i && mode === 'many') $('fm').value = rows.slice(i).map(r => (r.title ? r.title + '\n' : '') + r.body).join('\n=====\n'), count();
+  };
+
+  const fail = () => { if (ready) return; $('et').textContent = '목록을 불러오지 못했어요'; $('ep').textContent = '앱을 닫았다가 다시 열어 주세요.'; };
+  (async () => {
+    const t = setTimeout(fail, 10000);
+    db = store;
+    if (!db) { clearTimeout(t); fail(); return; }
+    const listen = (name, put) => db.collection(name).onSnapshot(s => {
+      if (s.metadata?.fromCache && !s.docs.length) return;
+      put(s.docs.map(d => ({ ...d.data(), id: d.id }))); merge(); if (ready) clearTimeout(t);
+    }, () => { clearTimeout(t); fail(); });
+    listen('pack', d => base = d.flatMap(p => p.items || []));
+    listen('ooc', d => own = d);
+  })();
+
+}
+</script>
+</body>
+</html>
