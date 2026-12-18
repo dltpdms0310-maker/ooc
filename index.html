@@ -31,11 +31,15 @@ header{position:sticky;top:0;z-index:2;background:var(--bar);-webkit-backdrop-fi
 header>div{max-width:760px;margin:auto;display:flex;gap:10px;align-items:center}
 h1{font-size:24px;line-height:1.1;font-weight:700;margin:0;flex:1}
 #q{width:100%;min-height:46px;border:1px solid var(--line);border-radius:14px;background:var(--glass);padding:0 14px;margin-top:12px}
+#q{padding-right:48px;-webkit-appearance:none;appearance:none}#q::-webkit-search-cancel-button{display:none}
+.find{position:relative;margin-top:12px!important}.find #q{margin-top:0}
+#qx{position:absolute;right:1px;top:1px;width:44px;min-height:44px;border:0;background:none;padding:0}
+#qx svg{display:block;width:22px;height:22px;margin:auto;border-radius:50%;background:var(--sky);stroke:var(--skyink);stroke-width:2.2;stroke-linecap:round}
 #n{font-size:14px;color:var(--soft)}
 </style>
 <header>
   <div><h1>OOC</h1><span id="n"></span><button id="bk">백업</button><button id="add" class="main">추가</button></div>
-  <div><input id="q" type="search" placeholder="제목이나 내용으로 검색" aria-label="제목이나 내용으로 검색" autocomplete="off"></div>
+  <div class="find"><input id="q" type="search" placeholder="제목이나 내용으로 검색" aria-label="제목이나 내용으로 검색" autocomplete="off"><button id="qx" aria-label="검색어 지우기" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"/></svg></button></div>
 </header>
 
 <style>
@@ -226,6 +230,7 @@ function splitMany(s) {
     ready = true; render();
   }
   function render() {
+    $('qx').hidden = !$('q').value;
     const q = words();
     const hit = items.filter(o => { const t = (o.title + '\n' + o.body).toLowerCase(); return q.every(w => t.includes(w)); });
     const pins = hit.filter(o => o.pin).sort((a, b) => b.pin - a.pin), rest = hit.filter(o => !o.pin).sort((a, b) => a.n - b.n);
@@ -238,7 +243,8 @@ function splitMany(s) {
     $('ep').textContent = items.length ? '다른 낱말로 검색해 보세요.' : '받은 OOC 파일을 불러오거나, 위의 추가로 직접 쓸 수 있어요.';
     $('eb').hidden = items.length > 0;
   }
-  let qt; $('q').oninput = () => { clearTimeout(qt); qt = setTimeout(() => { open.clear(); render(); }, 120); };
+  $('qx').onclick = () => { $('q').value = ''; clearTimeout(qt); open.clear(); render(); $('q').focus(); scrollTo(0, 0); };
+  let qt; $('q').oninput = () => { $('qx').hidden = !$('q').value; clearTimeout(qt); qt = setTimeout(() => { open.clear(); render(); }, 120); };
 
   function setMode(m) {
     mode = m; $('one').hidden = m !== 'one'; $('many').hidden = m === 'one';
