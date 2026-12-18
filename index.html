@@ -158,11 +158,19 @@ function splitMany(s) {
     if (!db) { toast('저장소에 연결되지 않았어요'); return false; }
     try { await fn(); return true; } catch (e) { toast('저장하지 못했어요. 다시 해 주세요'); return false; }
   }
+  // Copy the way a person does: select the text, then copy the selection.
+  // On iPhone, text put on the clipboard with navigator.clipboard can paste into web pages as %EC%A4..., so that is only the fallback.
   async function copy(text) {
-    try { await navigator.clipboard.writeText(text); return true; } catch (e) {
-      const t = el('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select();
-      let ok = false; try { ok = document.execCommand('copy'); } catch (_) {} t.remove(); return ok;
-    }
+    // "ooc: ..." also reads as a link address there; an invisible word joiner in front stops that.
+    if (/^\s*[a-z][a-z0-9+.\-]*:/i.test(text)) text = '\u2060' + text;
+    const t = el('textarea'); t.value = text; t.readOnly = true;
+    t.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px';
+    document.body.append(t);
+    let ok = false;
+    try { t.focus({ preventScroll: true }); t.select(); t.setSelectionRange(0, text.length); ok = document.execCommand('copy'); } catch (e) {}
+    t.remove();
+    if (!ok) try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+    return ok;
   }
   function paint(box, text, q, toks) {
     const plain = (p, s) => {
